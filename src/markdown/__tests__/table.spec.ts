@@ -14,7 +14,13 @@ describe('table', () => {
           type: 'table',
           align: [null, null],
           children: [
-            {type: 'tableRow', children: [{type: 'tableCell', children: []}, {type: 'tableCell', children: []}]},
+            {
+              type: 'tableRow',
+              children: [
+                {type: 'tableCell', children: []},
+                {type: 'tableCell', children: []},
+              ],
+            },
             {
               type: 'tableRow',
               children: [

@@ -151,12 +151,12 @@ const list: TTokenizer<type.IList, MdBlockParser<type.TBlockToken>> = (parser, v
 };
 
 const splitCells = (tableRow: string, count?: number) => {
-  const cells = rep(/([^\\])\|/g, '$1 |', tableRow).split(/ +\| */);
+  const cells = tableRow.split(/(?<!\\)\|/);
   if (count !== void 0) {
     if (cells.length > count) cells.splice(count);
     else while (cells.length < count) cells.push('');
   }
-  for (let i = 0; i < cells.length; i++) cells[i] = rep(/\\\|/g, '|', cells[i]);
+  for (let i = 0; i < cells.length; i++) cells[i] = rep(/\\\|/g, '|', rep(/^ +| +$/g, '', cells[i]));
   return cells;
 };
 const REG_TABLE = /^ *\|?(.+)\n *\|?( *[-:]+[-| :]*)(?:\n((?: *[^>\n ].*(?:\n|$))*)\n*|$)/;

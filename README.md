@@ -1,6 +1,6 @@
 # `very-small-parser`
 
-- JavaScript parser for Markdown, HTML, and inline CSS.
+- JavaScript parser for Markdown, HTML and inline CSS.
 - [Tiny](https://cdn.jsdelivr.net/npm/very-small-parser/dist/module.js), just over 4KB.
 - Runs in browser and Node.js.
 - No dependencies.

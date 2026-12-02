@@ -1,4 +1,4 @@
-import {parse} from './setup';
+import {parse, parsef} from './setup';
 
 describe('parsers', () => {
   describe('comment', () => {
@@ -8,6 +8,44 @@ describe('parsers', () => {
         type: 'comment',
         value: ' comment ',
       });
+    });
+
+    test('empty, multiline, and adjacent comments', () => {
+      const source = '<!----><!-- first\n<b>&amp;</b> --><!--second-->after';
+      expect(parsef(source)).toMatchObject({
+        type: 'root',
+        len: source.length,
+        children: [
+          {type: 'comment', value: '', len: 7},
+          {type: 'comment', value: ' first\n<b>&amp;</b> '},
+          {type: 'comment', value: 'second'},
+          {type: 'text', value: 'after'},
+        ],
+      });
+    });
+
+    test('comments inside elements do not parse their contents as markup', () => {
+      const source = '<div>before<!-- <b>hidden</b> -->after</div><p>next</p>';
+      expect(parse(source)).toMatchObject([
+        {
+          type: 'element',
+          tagName: 'div',
+          children: [
+            {type: 'text', value: 'before'},
+            {type: 'comment', value: ' <b>hidden</b> '},
+            {type: 'text', value: 'after'},
+          ],
+        },
+        {type: 'element', tagName: 'p', children: [{type: 'text', value: 'next'}]},
+      ]);
+    });
+
+    test('en dashes are not HTML comment delimiters', () => {
+      const ast = parse('<!– comment –>');
+      expect(ast).toMatchObject([
+        {type: 'text', value: '<'},
+        {type: 'text', value: '!– comment –>'},
+      ]);
     });
   });
 

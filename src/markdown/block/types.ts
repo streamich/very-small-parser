@@ -1,4 +1,4 @@
-import type {IElement} from '../../html/types';
+import type {IComment, IElement} from '../../html/types';
 import type {IToken} from '../../types';
 import type {TInlineToken} from '../inline/types';
 
@@ -14,6 +14,7 @@ export type TTokenTypeBlock =
   | 'list'
   | 'listItem'
   | 'html'
+  | 'comment'
   | 'table'
   | 'tableRow'
   | 'tableCell'
@@ -145,4 +146,5 @@ export type TBlockToken =
   | IFootnoteDefinition
   | IBlockAttr
   | IElement
+  | IComment
   | IParagraph;

@@ -4,6 +4,25 @@ import {parsef} from './setup';
 import {testCases} from './toMdast.fixtures';
 
 describe('toMdast', () => {
+  it('preserves block and inline comments', () => {
+    const mdast = toMdast(parsef('<!--block--><p>before<!--inline-->after</p>'));
+    expect(mdast).toMatchObject({
+      type: 'root',
+      children: [
+        {type: 'comment', value: 'block'},
+        {
+          type: 'paragraph',
+          children: [
+            {type: 'text', value: 'before'},
+            {type: 'comment', value: 'inline'},
+            {type: 'text', value: 'after'},
+          ],
+        },
+      ],
+    });
+    expect(toText(mdast)).toBe('<!--block-->\n\nbefore<!--inline-->after');
+  });
+
   for (const [html, markdown, name = html] of testCases) {
     it(name, () => {
       const hast = parsef(html);

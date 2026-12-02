@@ -1,10 +1,11 @@
 import {rep, token} from '../../util';
 import * as reg from '../regex';
 import {html as htmlParser} from '../../html';
+import {comment} from '../../html/parsers';
 import type {TTokenizer} from '../../types';
 import type {MdBlockParser} from './MdBlockParser';
 import type * as type from './types';
-import type {IElement} from '../../html/types';
+import type {IComment, IElement} from '../../html/types';
 
 const REG_NEWLINE = /^[\n\r]+/;
 const newline: TTokenizer<type.INewline> = (_, src) => {
@@ -240,7 +241,7 @@ const blockAttr: TTokenizer<type.IBlockAttr> = (_, src) => {
   return tok;
 };
 
-const html: TTokenizer<IElement> = (_, src) => htmlParser.el(src);
+const html: TTokenizer<IElement | IComment> = (_, src) => comment(htmlParser, src) || htmlParser.el(src);
 
 const REG_PARAGRAPH = reg.replace(/^((?:[^\n]+(\n(?!\s{0,3}bull\s{1,42}))?)+)\n*/, {bull});
 const paragraph: TTokenizer<type.IParagraph, MdBlockParser<type.TBlockToken>> = (parser, value) => {
@@ -262,6 +263,6 @@ export const parsers: TTokenizer<type.TBlockToken, MdBlockParser<type.TBlockToke
   <TTokenizer<type.TBlockToken>>footnoteDefinition,
   <TTokenizer<type.TBlockToken>>definition,
   <TTokenizer<type.TBlockToken>>blockAttr,
-  <TTokenizer<IElement>>html,
+  <TTokenizer<IElement | IComment>>html,
   <TTokenizer<type.TBlockToken>>paragraph,
 ];

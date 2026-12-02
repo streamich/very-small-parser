@@ -3,25 +3,31 @@ import type {IToken} from '../../types';
 import type {TBlockToken} from './types';
 import type * as hast from '../../html/types';
 
-const toTextChildrenInline = ({children}: {children?: IToken[]}): (hast.IElement | hast.IText | hast.IRoot)[] => {
-  const res: (hast.IElement | hast.IText | hast.IRoot)[] = [];
+const toTextChildrenInline = ({
+  children,
+}: {children?: IToken[]}): (hast.IElement | hast.IText | hast.IComment | hast.IRoot)[] => {
+  const res: (hast.IElement | hast.IText | hast.IComment | hast.IRoot)[] = [];
   if (!children) return res;
   const length = children.length;
   for (let i = 0; i < length; i++) res.push(toHastInline(children[i]));
   return res;
 };
 
-const toHastChildren = ({children}: {children?: IToken[]}): (hast.IElement | hast.IText | hast.IRoot)[] => {
-  const arr: (hast.IElement | hast.IText | hast.IRoot)[] = [];
+const toHastChildren = ({
+  children,
+}: {children?: IToken[]}): (hast.IElement | hast.IText | hast.IComment | hast.IRoot)[] => {
+  const arr: (hast.IElement | hast.IText | hast.IComment | hast.IRoot)[] = [];
   if (!children) return arr;
   const length = children.length;
-  for (let i = 0; i < length; i++) arr.push(toHast(children[i]) as hast.IElement | hast.IText | hast.IRoot);
+  for (let i = 0; i < length; i++)
+    arr.push(toHast(children[i]) as hast.IElement | hast.IText | hast.IComment | hast.IRoot);
   return arr;
 };
 
 const toHastChildrenSkipSingleParagraph = (node: {children?: IToken[]}): (
   | hast.IElement
   | hast.IText
+  | hast.IComment
   | hast.IRoot
 )[] => {
   const {children} = node;
@@ -161,6 +167,7 @@ export const toHast = (node: IToken | IToken[]): hast.THtmlToken => {
       return element('pre', block, attr, [element('code', block, {...attr}, [text(block.value)])]);
     }
     case 'element':
+    case 'comment':
       return block;
     case '':
       return element('br', block);

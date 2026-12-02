@@ -5,7 +5,7 @@ import type {HtmlParser} from './HtmlParser';
 import type * as type from './types';
 
 const REG_COMMENT = /^<!--(?!-?>)[\s\S]*?-->/;
-const comment: TTokenizer<type.IComment, HtmlParser> = (_, src) => {
+export const comment: TTokenizer<type.IComment, HtmlParser> = (_, src) => {
   const matches = src.match(REG_COMMENT);
   if (matches) {
     const match = matches[0];

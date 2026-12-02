@@ -1,6 +1,27 @@
 import {parse} from './setup';
+import {toHast} from '../toHast';
+import {toText} from '../toText';
 
 describe('HTML', () => {
+  it('parses comments within text without interpreting their contents', () => {
+    const source = 'before <!-- *hidden* <b>&amp;</b> --> after <!----><!--next-->';
+    const ast = parse(source);
+    expect(ast).toMatchObject([
+      {type: 'text', value: 'before '},
+      {type: 'comment', value: ' *hidden* <b>&amp;</b> '},
+      {type: 'text', value: ' after '},
+      {type: 'comment', value: ''},
+      {type: 'comment', value: 'next'},
+    ]);
+    expect(toText(ast)).toBe(source);
+    expect(ast.map(toHast)).toMatchObject(ast);
+  });
+
+  it('does not parse comments inside inline code or en-dash delimiters as comments', () => {
+    expect(parse('`<!-- hidden -->`')).toMatchObject([{type: 'inlineCode', value: '<!-- hidden -->'}]);
+    expect(parse('<!– comment –>')).toMatchObject([{type: 'text', value: '<!– comment –>'}]);
+  });
+
   it('the <b> tag in text', () => {
     const ast = parse('Hello <b>world</b>!');
     expect(ast).toMatchObject([

@@ -202,6 +202,8 @@ const toMdastInline = (node: html.THtmlToken): mdi.TInlineToken | undefined => {
     }
     case 'text':
       return node as mdi.IText;
+    case 'comment':
+      return node;
   }
 };
 
@@ -469,9 +471,9 @@ const ensureChildrenAreBlockNodes = (node: IToken): void => {
       i--;
       continue;
     }
-    if (isBlock(child)) {
-      lastBlockNode = child;
-      newChildren.push(child);
+    if (isBlock(child) || child.type === 'comment') {
+      lastBlockNode = child as md.TBlockToken;
+      newChildren.push(lastBlockNode);
     } else {
       if (!lastBlockNode || lastBlockNode.type !== 'paragraph') {
         lastBlockNode = {

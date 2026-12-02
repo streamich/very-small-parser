@@ -1,6 +1,59 @@
 import {parse} from './setup';
+import {toHast} from '../toHast';
+import {toText} from '../toText';
 
 describe('HTML', () => {
+  it('parses multiline block comments and continues with subsequent Markdown', () => {
+    const source = '<!-- first\n\n**hidden** <b>x</b> -->\n\n# heading';
+    const ast = parse(source);
+    expect(ast).toMatchObject([
+      {type: 'comment', value: ' first\n\n**hidden** <b>x</b> '},
+      {type: 'heading', depth: 1, children: [{type: 'text', value: 'heading'}]},
+    ]);
+    expect(toHast(ast)).toMatchObject({
+      type: 'root',
+      children: [
+        {type: 'comment', value: ' first\n\n**hidden** <b>x</b> '},
+        {type: 'element', tagName: 'h1'},
+      ],
+    });
+    expect(toText(ast)).toBe(source);
+  });
+
+  it('parses comments in paragraphs and headings', () => {
+    expect(parse('before <!-- hidden --> after\n\n# title <!-- note -->')).toMatchObject([
+      {
+        type: 'paragraph',
+        children: [
+          {type: 'text', value: 'before '},
+          {type: 'comment', value: ' hidden '},
+          {type: 'text', value: ' after'},
+        ],
+      },
+      {
+        type: 'heading',
+        children: [
+          {type: 'text', value: 'title '},
+          {type: 'comment', value: ' note '},
+        ],
+      },
+    ]);
+  });
+
+  it('parses multiline inline comments and leaves fenced code unchanged', () => {
+    expect(parse('before <!-- first\nsecond --> after\n\n```\n<!-- literal -->\n```')).toMatchObject([
+      {
+        type: 'paragraph',
+        children: [
+          {type: 'text', value: 'before '},
+          {type: 'comment', value: ' first\nsecond '},
+          {type: 'text', value: ' after'},
+        ],
+      },
+      {type: 'code', value: '<!-- literal -->'},
+    ]);
+  });
+
   it('can parse basic paragraph tag', () => {
     const ast = parse('<p>text</p>');
     expect(ast).toMatchObject([

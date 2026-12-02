@@ -1,7 +1,8 @@
 import {regexParser, rep, repAll, token} from '../../util';
 import {replace, label, urlInline, title} from '../regex';
 import {html as htmlParser} from '../../html';
-import type {IElement} from '../../html/types';
+import {comment} from '../../html/parsers';
+import type {IComment, IElement} from '../../html/types';
 import type {TTokenizer} from '../../types';
 import type * as types from './types';
 
@@ -258,7 +259,7 @@ const inlineEscape: TTokenizer<types.IText> = (_, value) => {
     });
 };
 
-const html: TTokenizer<IElement> = (_, src) => htmlParser.el(src);
+const html: TTokenizer<IElement | IComment> = (_, src) => comment(htmlParser, src) || htmlParser.el(src);
 
 export const parsers = (dhe: (html: string) => string): TTokenizer<types.TInlineToken>[] => [
   <TTokenizer<types.TInlineToken>>inlineEscape,
@@ -280,6 +281,6 @@ export const parsers = (dhe: (html: string) => string): TTokenizer<types.TInline
   <TTokenizer<types.TInlineToken>>underline,
   <TTokenizer<types.TInlineToken>>inlineBreak,
   <TTokenizer<types.TInlineToken>>icon(),
-  <TTokenizer<IElement>>html,
+  <TTokenizer<IElement | IComment>>html,
   <TTokenizer<types.TInlineToken>>text(dhe),
 ];

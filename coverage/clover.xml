@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1796166515392" clover="3.2.0">
-  <project timestamp="1796166515392" name="All files">
+<coverage generated="1796171707741" clover="3.2.0">
+  <project timestamp="1796171707741" name="All files">
     <metrics statements="1168" coveredstatements="1148" conditionals="608" coveredconditionals="540" methods="129" coveredmethods="128" elements="1905" coveredelements="1816" complexity="0" loc="1168" ncloc="1168" packages="12" files="35" classes="35"/>
     <package name="src">
       <metrics statements="50" coveredstatements="50" conditionals="19" coveredconditionals="14" methods="13" coveredmethods="13"/>
@@ -26,33 +26,33 @@
         <metrics statements="38" coveredstatements="38" conditionals="15" coveredconditionals="12" methods="10" coveredmethods="10"/>
         <line num="3" count="37" type="stmt"/>
         <line num="5" count="37" type="stmt"/>
-        <line num="12" count="5542" type="stmt"/>
-        <line num="13" count="5542" type="cond" truecount="1" falsecount="0"/>
-        <line num="14" count="5542" type="cond" truecount="1" falsecount="0"/>
-        <line num="15" count="5542" type="cond" truecount="1" falsecount="0"/>
-        <line num="16" count="5542" type="stmt"/>
+        <line num="12" count="5467" type="stmt"/>
+        <line num="13" count="5467" type="cond" truecount="1" falsecount="0"/>
+        <line num="14" count="5467" type="cond" truecount="1" falsecount="0"/>
+        <line num="15" count="5467" type="cond" truecount="1" falsecount="0"/>
+        <line num="16" count="5467" type="stmt"/>
         <line num="19" count="37" type="stmt"/>
-        <line num="24" count="2473" type="stmt"/>
-        <line num="25" count="2473" type="stmt"/>
-        <line num="26" count="2473" type="stmt"/>
-        <line num="27" count="2473" type="stmt"/>
-        <line num="28" count="2473" type="stmt"/>
-        <line num="29" count="3789" type="stmt"/>
-        <line num="30" count="3789" type="cond" truecount="1" falsecount="0"/>
-        <line num="31" count="2967" type="cond" truecount="1" falsecount="0"/>
-        <line num="32" count="2967" type="cond" truecount="1" falsecount="1"/>
-        <line num="33" count="2967" type="stmt"/>
-        <line num="35" count="2473" type="stmt"/>
+        <line num="24" count="2484" type="stmt"/>
+        <line num="25" count="2484" type="stmt"/>
+        <line num="26" count="2484" type="stmt"/>
+        <line num="27" count="2484" type="stmt"/>
+        <line num="28" count="2484" type="stmt"/>
+        <line num="29" count="3763" type="stmt"/>
+        <line num="30" count="3763" type="cond" truecount="1" falsecount="0"/>
+        <line num="31" count="2959" type="cond" truecount="1" falsecount="0"/>
+        <line num="32" count="2959" type="cond" truecount="1" falsecount="1"/>
+        <line num="33" count="2959" type="stmt"/>
+        <line num="35" count="2484" type="stmt"/>
         <line num="38" count="37" type="stmt"/>
         <line num="42" count="1276" type="stmt"/>
         <line num="44" count="37" type="stmt"/>
         <line num="45" count="1312" type="stmt"/>
         <line num="46" count="1312" type="stmt"/>
-        <line num="47" count="10387" type="stmt"/>
-        <line num="48" count="45443" type="stmt"/>
-        <line num="49" count="45443" type="stmt"/>
-        <line num="50" count="45443" type="cond" truecount="1" falsecount="0"/>
-        <line num="52" count="3076" type="stmt"/>
+        <line num="47" count="10157" type="stmt"/>
+        <line num="48" count="44939" type="stmt"/>
+        <line num="49" count="44939" type="stmt"/>
+        <line num="50" count="44939" type="cond" truecount="1" falsecount="0"/>
+        <line num="52" count="2929" type="stmt"/>
         <line num="56" count="37" type="stmt"/>
         <line num="57" count="37" type="stmt"/>
         <line num="58" count="112" type="stmt"/>
@@ -61,7 +61,7 @@
         <line num="63" count="4544" type="stmt"/>
         <line num="64" count="5453" type="stmt"/>
         <line num="66" count="37" type="cond" truecount="1" falsecount="1"/>
-        <line num="69" count="4231" type="cond" truecount="1" falsecount="1"/>
+        <line num="69" count="4120" type="cond" truecount="1" falsecount="1"/>
       </file>
     </package>
     <package name="src.css">
@@ -97,20 +97,20 @@
         <line num="22" count="1046" type="stmt"/>
         <line num="23" count="1046" type="stmt"/>
         <line num="24" count="1046" type="stmt"/>
-        <line num="25" count="6597" type="stmt"/>
-        <line num="26" count="6597" type="cond" truecount="1" falsecount="0"/>
-        <line num="27" count="2254" type="stmt"/>
-        <line num="32" count="2254" type="stmt"/>
-        <line num="33" count="2254" type="stmt"/>
-        <line num="34" count="2254" type="stmt"/>
-        <line num="35" count="2254" type="stmt"/>
-        <line num="37" count="4343" type="stmt"/>
-        <line num="38" count="4343" type="cond" truecount="1" falsecount="1"/>
-        <line num="39" count="4343" type="stmt"/>
+        <line num="25" count="6393" type="stmt"/>
+        <line num="26" count="6393" type="cond" truecount="1" falsecount="0"/>
+        <line num="27" count="2125" type="stmt"/>
+        <line num="32" count="2125" type="stmt"/>
+        <line num="33" count="2125" type="stmt"/>
+        <line num="34" count="2125" type="stmt"/>
+        <line num="35" count="2125" type="stmt"/>
+        <line num="37" count="4268" type="stmt"/>
+        <line num="38" count="4268" type="cond" truecount="1" falsecount="1"/>
+        <line num="39" count="4268" type="stmt"/>
         <line num="41" count="1046" type="stmt"/>
-        <line num="45" count="1197" type="stmt"/>
-        <line num="46" count="1197" type="stmt"/>
-        <line num="47" count="1197" type="stmt"/>
+        <line num="45" count="1208" type="stmt"/>
+        <line num="46" count="1208" type="stmt"/>
+        <line num="47" count="1208" type="stmt"/>
         <line num="51" count="1127" type="stmt"/>
       </file>
       <file name="index.ts" path="/home/runner/work/very-small-parser/very-small-parser/src/html/index.ts">
@@ -126,19 +126,19 @@
         <line num="2" count="35" type="stmt"/>
         <line num="7" count="35" type="stmt"/>
         <line num="8" count="35" type="stmt"/>
-        <line num="9" count="5173" type="stmt"/>
-        <line num="10" count="5173" type="cond" truecount="1" falsecount="0"/>
-        <line num="11" count="346" type="stmt"/>
-        <line num="12" count="346" type="stmt"/>
-        <line num="13" count="346" type="stmt"/>
+        <line num="9" count="5054" type="stmt"/>
+        <line num="10" count="5054" type="cond" truecount="1" falsecount="0"/>
+        <line num="11" count="382" type="stmt"/>
+        <line num="12" count="382" type="stmt"/>
+        <line num="13" count="382" type="stmt"/>
         <line num="17" count="35" type="stmt"/>
         <line num="19" count="35" type="stmt"/>
         <line num="20" count="35" type="stmt"/>
-        <line num="21" count="8625" type="stmt"/>
-        <line num="22" count="8625" type="cond" truecount="1" falsecount="0"/>
-        <line num="23" count="3452" type="stmt"/>
-        <line num="24" count="3452" type="cond" truecount="1" falsecount="0"/>
-        <line num="25" count="3452" type="stmt"/>
+        <line num="21" count="8395" type="stmt"/>
+        <line num="22" count="8395" type="cond" truecount="1" falsecount="0"/>
+        <line num="23" count="3341" type="stmt"/>
+        <line num="24" count="3341" type="cond" truecount="1" falsecount="0"/>
+        <line num="25" count="3341" type="stmt"/>
         <line num="28" count="35" type="stmt"/>
         <line num="29" count="137" type="stmt"/>
         <line num="35" count="8" type="stmt"/>
@@ -147,27 +147,27 @@
         <line num="40" count="35" type="stmt"/>
         <line num="41" count="35" type="stmt"/>
         <line num="42" count="35" type="stmt"/>
-        <line num="43" count="5954" type="stmt"/>
-        <line num="44" count="5954" type="cond" truecount="1" falsecount="0"/>
-        <line num="45" count="1773" type="stmt"/>
-        <line num="46" count="1773" type="stmt"/>
-        <line num="47" count="1773" type="stmt"/>
-        <line num="48" count="1773" type="stmt"/>
-        <line num="49" count="1773" type="cond" truecount="1" falsecount="0"/>
-        <line num="50" count="463" type="stmt"/>
-        <line num="51" count="463" type="stmt"/>
-        <line num="53" count="1773" type="stmt"/>
-        <line num="60" count="1773" type="cond" truecount="1" falsecount="0"/>
-        <line num="61" count="1085" type="stmt"/>
-        <line num="62" count="1085" type="stmt"/>
-        <line num="63" count="1085" type="stmt"/>
-        <line num="64" count="1085" type="cond" truecount="1" falsecount="1"/>
+        <line num="43" count="5799" type="stmt"/>
+        <line num="44" count="5799" type="cond" truecount="1" falsecount="0"/>
+        <line num="45" count="1765" type="stmt"/>
+        <line num="46" count="1765" type="stmt"/>
+        <line num="47" count="1765" type="stmt"/>
+        <line num="48" count="1765" type="stmt"/>
+        <line num="49" count="1765" type="cond" truecount="1" falsecount="0"/>
+        <line num="50" count="456" type="stmt"/>
+        <line num="51" count="456" type="stmt"/>
+        <line num="53" count="1765" type="stmt"/>
+        <line num="60" count="1765" type="cond" truecount="1" falsecount="0"/>
+        <line num="61" count="1096" type="stmt"/>
+        <line num="62" count="1096" type="stmt"/>
+        <line num="63" count="1096" type="stmt"/>
+        <line num="64" count="1096" type="cond" truecount="1" falsecount="1"/>
         <line num="65" count="0" type="stmt"/>
-        <line num="67" count="1085" type="stmt"/>
-        <line num="68" count="1085" type="cond" truecount="1" falsecount="0"/>
-        <line num="69" count="494" type="cond" truecount="1" falsecount="1"/>
-        <line num="71" count="494" type="stmt"/>
-        <line num="73" count="1182" type="stmt"/>
+        <line num="67" count="1096" type="stmt"/>
+        <line num="68" count="1096" type="cond" truecount="1" falsecount="0"/>
+        <line num="69" count="486" type="cond" truecount="1" falsecount="1"/>
+        <line num="71" count="486" type="stmt"/>
+        <line num="73" count="1155" type="stmt"/>
         <line num="76" count="35" type="stmt"/>
       </file>
       <file name="toMdast.ts" path="/home/runner/work/very-small-parser/very-small-parser/src/html/toMdast.ts">

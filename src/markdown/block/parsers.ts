@@ -1,10 +1,11 @@
 import {rep, token} from '../../util';
 import * as reg from '../regex';
 import {html as htmlParser} from '../../html';
+import {comment as parseComment} from '../../html/parsers';
 import type {TTokenizer} from '../../types';
 import type {MdBlockParser} from './MdBlockParser';
 import type * as type from './types';
-import type {IElement} from '../../html/types';
+import type {IComment, IElement} from '../../html/types';
 
 const REG_NEWLINE = /^[\n\r]+/;
 const newline: TTokenizer<type.INewline> = (_, src) => {
@@ -240,9 +241,10 @@ const blockAttr: TTokenizer<type.IBlockAttr> = (_, src) => {
   return tok;
 };
 
+const comment: TTokenizer<IComment> = (_, src) => parseComment(htmlParser, src);
 const html: TTokenizer<IElement> = (_, src) => htmlParser.el(src);
 
-const REG_PARAGRAPH = reg.replace(/^((?:[^\n]+(\n(?!\s{0,3}bull\s{1,42}))?)+)\n*/, {bull});
+const REG_PARAGRAPH = reg.replace(/^((?:[^\n]+(\n(?!\s{0,3}(?:bull\s{1,42}|<!--)))?)+)\n*/, {bull});
 const paragraph: TTokenizer<type.IParagraph, MdBlockParser<type.TBlockToken>> = (parser, value) => {
   const matches = value.match(REG_PARAGRAPH);
   if (matches) return token<type.IParagraph>(matches[0], 'paragraph', parser.parsei(matches[1].trim()));
@@ -250,6 +252,7 @@ const paragraph: TTokenizer<type.IParagraph, MdBlockParser<type.TBlockToken>> = 
 
 export const parsers: TTokenizer<type.TBlockToken, MdBlockParser<type.TBlockToken>>[] = [
   <TTokenizer<type.TBlockToken>>newline,
+  <TTokenizer<IComment>>comment,
   <TTokenizer<type.TBlockToken>>code,
   <TTokenizer<type.TBlockToken>>fences,
   <TTokenizer<type.TBlockToken>>metadata,

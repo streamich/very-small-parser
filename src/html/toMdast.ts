@@ -202,6 +202,8 @@ const toMdastInline = (node: html.THtmlToken): mdi.TInlineToken | undefined => {
     }
     case 'text':
       return node as mdi.IText;
+    case 'comment':
+      return node;
   }
 };
 
@@ -469,9 +471,14 @@ const ensureChildrenAreBlockNodes = (node: IToken): void => {
       i--;
       continue;
     }
-    if (isBlock(child)) {
-      lastBlockNode = child;
-      newChildren.push(child);
+    const nextInlineSibling =
+      child.type === 'comment' && children.slice(i + 1).find((sibling) => sibling.type !== 'comment');
+    const isInlineComment =
+      child.type === 'comment' &&
+      (lastBlockNode?.type === 'paragraph' || (!!nextInlineSibling && !isBlock(nextInlineSibling)));
+    if (isBlock(child) || (child.type === 'comment' && !isInlineComment)) {
+      lastBlockNode = child as md.TBlockToken;
+      newChildren.push(lastBlockNode);
     } else {
       if (!lastBlockNode || lastBlockNode.type !== 'paragraph') {
         lastBlockNode = {

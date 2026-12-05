@@ -1,4 +1,4 @@
-import type {IElement} from '../../html/types';
+import type {IComment, IElement} from '../../html/types';
 import type {IToken} from '../../types';
 
 export type TTokenTypeInline =
@@ -24,6 +24,7 @@ export type TTokenTypeInline =
   | 'whitespace'
   | 'inlineAttr'
   | 'text'
+  | 'comment'
   | 'element';
 
 export interface IInlineCode extends IToken {
@@ -159,6 +160,7 @@ export type TInlineToken =
   | IBreak
   | IIcon
   | IElement
+  | IComment
   | IInlineAttr
   | IText
   | IWhitespace;

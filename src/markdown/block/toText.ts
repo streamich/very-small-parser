@@ -139,6 +139,8 @@ export const toText = (node: IToken | IToken[]): string => {
     }
     case 'element':
       return toTextHtml(block);
+    case 'comment':
+      return '<!--' + block.value + '-->';
     case '': // newline
       return '\n\n';
   }

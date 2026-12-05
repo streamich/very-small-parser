@@ -21,6 +21,8 @@ export const toText = (node: IToken | IToken[], ctx: ToTextContext = {b: '_'}): 
   switch (type) {
     case 'text':
       return inline.value;
+    case 'comment':
+      return '<!--' + inline.value + '-->';
     case 'inlineCode': {
       const inlineCode = node as import('./types').IInlineCode;
       return '`' + inlineCode.value + '`' + (inlineCode.lang ? `{.${inlineCode.lang}}` : '');

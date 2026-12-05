@@ -55,10 +55,11 @@ const anchor = (
   return node;
 };
 
-export const toHast = (node: IToken): hast.IElement | hast.IText | hast.IRoot => {
+export const toHast = (node: IToken): hast.IElement | hast.IText | hast.IComment | hast.IRoot => {
   const inline = node as TInlineToken;
   switch (inline.type) {
     case 'text':
+    case 'comment':
       return inline;
     case 'inlineCode': {
       const properties: hast.IElement['properties'] = {};

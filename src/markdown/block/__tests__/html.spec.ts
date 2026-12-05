@@ -20,6 +20,19 @@ describe('HTML', () => {
     expect(toText(ast)).toBe(source);
   });
 
+  it('does not parse Markdown-looking lines inside comments as blocks', () => {
+    const source = '<!-- note\n---\n-->';
+    expect(parse(source)).toMatchObject([{type: 'comment', value: ' note\n---\n'}]);
+  });
+
+  it('stops paragraphs before a comment-opening line', () => {
+    const source = 'before\n<!-- hidden\n\n# secret\n-->';
+    expect(parse(source)).toMatchObject([
+      {type: 'paragraph', children: [{type: 'text', value: 'before'}]},
+      {type: 'comment', value: ' hidden\n\n# secret\n'},
+    ]);
+  });
+
   it('parses comments in paragraphs and headings', () => {
     expect(parse('before <!-- hidden --> after\n\n# title <!-- note -->')).toMatchObject([
       {

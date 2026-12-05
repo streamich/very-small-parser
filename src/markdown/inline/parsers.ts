@@ -21,7 +21,7 @@ const inlineCode: TTokenizer<types.IInlineCode> = (_, value) => {
 };
 
 const REG_STRONG =
-  /^__([^\s][\s\S]*?[^\s])__(?!_)|^\*\*([^\s][\s\S]*?[^\s])\*\*(?!\*)|^__([^\s])__(?!_)|^\*\*([^\s])\*\*(?!\*)/;
+  /^__([^\s](?:<!--[\s\S]*?-->|(?!<!--)[\s\S])*?[^\s])__(?!_)|^\*\*([^\s](?:<!--[\s\S]*?-->|(?!<!--)[\s\S])*?[^\s])\*\*(?!\*)|^__([^\s])__(?!_)|^\*\*([^\s])\*\*(?!\*)/;
 const strong: TTokenizer<types.IStrong> = (parser, value) => {
   const matches = value.match(REG_STRONG);
   if (!matches) return;
@@ -30,7 +30,7 @@ const strong: TTokenizer<types.IStrong> = (parser, value) => {
 };
 
 const REG_EMPHASIS =
-  /^_([^\s][\s\S]*?[^\s_])_(?!_)|^_([^\s_][\s\S]*?[^\s])_(?!_)|^\*([^\s][\s\S]*?[^\s*])\*(?!\*)|^\*([^\s*][\s\S]*?[^\s])\*(?!\*)|^_([^\s_])_(?!_)|^\*([^\s*])\*(?!\*)/;
+  /^_([^\s](?:<!--[\s\S]*?-->|(?!<!--)[\s\S])*?[^\s_])_(?!_)|^_([^\s_](?:<!--[\s\S]*?-->|(?!<!--)[\s\S])*?[^\s])_(?!_)|^\*([^\s](?:<!--[\s\S]*?-->|(?!<!--)[\s\S])*?[^\s*])\*(?!\*)|^\*([^\s*](?:<!--[\s\S]*?-->|(?!<!--)[\s\S])*?[^\s])\*(?!\*)|^_([^\s_])_(?!_)|^\*([^\s*])\*(?!\*)/;
 const emphasis: TTokenizer<types.IEmphasis> = (parser, value) => {
   const matches = value.match(REG_EMPHASIS);
   if (!matches) return;

@@ -23,6 +23,24 @@ describe('toMdast', () => {
     expect(toText(mdast)).toBe('<!--block-->\n\nbefore<!--inline-->after');
   });
 
+  it('keeps comments between bare inline nodes in the same paragraph', () => {
+    const mdast = toMdast(parsef('before<!--hidden-->after'));
+    expect(mdast).toMatchObject({
+      type: 'root',
+      children: [
+        {
+          type: 'paragraph',
+          children: [
+            {type: 'text', value: 'before'},
+            {type: 'comment', value: 'hidden'},
+            {type: 'text', value: 'after'},
+          ],
+        },
+      ],
+    });
+    expect(toText(mdast)).toBe('before<!--hidden-->after');
+  });
+
   for (const [html, markdown, name = html] of testCases) {
     it(name, () => {
       const hast = parsef(html);

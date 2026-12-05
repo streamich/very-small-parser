@@ -22,6 +22,19 @@ describe('HTML', () => {
     expect(parse('<!– comment –>')).toMatchObject([{type: 'text', value: '<!– comment –>'}]);
   });
 
+  it('ignores formatting delimiters inside comments', () => {
+    expect(parse('**before<!-- hidden**secret -->after**')).toMatchObject([
+      {
+        type: 'strong',
+        children: [
+          {type: 'text', value: 'before'},
+          {type: 'comment', value: ' hidden**secret '},
+          {type: 'text', value: 'after'},
+        ],
+      },
+    ]);
+  });
+
   it('the <b> tag in text', () => {
     const ast = parse('Hello <b>world</b>!');
     expect(ast).toMatchObject([

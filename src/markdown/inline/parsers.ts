@@ -20,22 +20,47 @@ const inlineCode: TTokenizer<types.IInlineCode> = (_, value) => {
   return token<types.IInlineCode>(matches[0], 'inlineCode', void 0, overrides);
 };
 
+const maskFormattingDelimitersInComments = (value: string): string => {
+  if (!value.includes('<!--')) return value;
+  const chars = value.split('');
+  let cursor = 0;
+  let changed = false;
+  while (true) {
+    const start = value.indexOf('<!--', cursor);
+    if (start === -1) break;
+    const end = value.indexOf('-->', start + 4);
+    if (end === -1) break;
+    for (let i = start + 4; i < end; i++) {
+      if (chars[i] === '*' || chars[i] === '_') {
+        chars[i] = '\uE000';
+        changed = true;
+      }
+    }
+    cursor = end + 3;
+  }
+  return changed ? chars.join('') : value;
+};
+
 const REG_STRONG =
-  /^__([^\s](?:<!--[\s\S]*?-->|(?!<!--)[\s\S])*?[^\s])__(?!_)|^\*\*([^\s](?:<!--[\s\S]*?-->|(?!<!--)[\s\S])*?[^\s])\*\*(?!\*)|^__([^\s])__(?!_)|^\*\*([^\s])\*\*(?!\*)/;
+  /^__([^\s][\s\S]*?[^\s])__(?!_)|^\*\*([^\s][\s\S]*?[^\s])\*\*(?!\*)|^__([^\s])__(?!_)|^\*\*([^\s])\*\*(?!\*)/;
 const strong: TTokenizer<types.IStrong> = (parser, value) => {
-  const matches = value.match(REG_STRONG);
+  if (!value.startsWith('__') && !value.startsWith('**')) return;
+  const matches = maskFormattingDelimitersInComments(value).match(REG_STRONG);
   if (!matches) return;
-  const subvalue = matches[4] || matches[3] || matches[2] || matches[1];
-  return token<types.IStrong>(matches[0], 'strong', parser.parse(subvalue));
+  const length = matches[0].length;
+  const subvalue = value.slice(2, length - 2);
+  return token<types.IStrong>(value.slice(0, length), 'strong', parser.parse(subvalue));
 };
 
 const REG_EMPHASIS =
-  /^_([^\s](?:<!--[\s\S]*?-->|(?!<!--)[\s\S])*?[^\s_])_(?!_)|^_([^\s_](?:<!--[\s\S]*?-->|(?!<!--)[\s\S])*?[^\s])_(?!_)|^\*([^\s](?:<!--[\s\S]*?-->|(?!<!--)[\s\S])*?[^\s*])\*(?!\*)|^\*([^\s*](?:<!--[\s\S]*?-->|(?!<!--)[\s\S])*?[^\s])\*(?!\*)|^_([^\s_])_(?!_)|^\*([^\s*])\*(?!\*)/;
+  /^_([^\s][\s\S]*?[^\s_])_(?!_)|^_([^\s_][\s\S]*?[^\s])_(?!_)|^\*([^\s][\s\S]*?[^\s*])\*(?!\*)|^\*([^\s*][\s\S]*?[^\s])\*(?!\*)|^_([^\s_])_(?!_)|^\*([^\s*])\*(?!\*)/;
 const emphasis: TTokenizer<types.IEmphasis> = (parser, value) => {
-  const matches = value.match(REG_EMPHASIS);
+  if (value[0] !== '_' && value[0] !== '*') return;
+  const matches = maskFormattingDelimitersInComments(value).match(REG_EMPHASIS);
   if (!matches) return;
-  const subvalue = matches[6] || matches[5] || matches[4] || matches[3] || matches[2] || matches[1];
-  return token<types.IEmphasis>(matches[0], 'emphasis', parser.parse(subvalue));
+  const length = matches[0].length;
+  const subvalue = value.slice(1, length - 1);
+  return token<types.IEmphasis>(value.slice(0, length), 'emphasis', parser.parse(subvalue));
 };
 
 const REG_DELETE = /^~~(?=\S)([\s\S]*?\S)~~/;

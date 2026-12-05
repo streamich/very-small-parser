@@ -33,6 +33,16 @@ describe('HTML', () => {
         ],
       },
     ]);
+    expect(parse('*before<!-- hidden*secret -->after*')).toMatchObject([
+      {
+        type: 'emphasis',
+        children: [
+          {type: 'text', value: 'before'},
+          {type: 'comment', value: ' hidden*secret '},
+          {type: 'text', value: 'after'},
+        ],
+      },
+    ]);
   });
 
   it('the <b> tag in text', () => {
